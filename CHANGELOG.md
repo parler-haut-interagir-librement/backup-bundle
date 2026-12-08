@@ -1,8 +1,17 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/backup-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.4-alpha - 2026-12-08
+
+### Security
+
+- Requires `phil/backup` 0.1.6-alpha, whose `BackupDirectory::publish()` no longer lets two backups of one name
+  overwrite each other; earlier versions are no longer accepted.
 
 ## 0.1.3-alpha - 2026-12-01
 
