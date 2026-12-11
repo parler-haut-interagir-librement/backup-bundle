@@ -6,6 +6,25 @@ All notable changes to `phil/backup-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-11
+
+### Added
+
+- `phil:backup:create` and `phil:backup:verify` say how many of the media files inventoried the archive holds,
+  "1283 of 1284 inventoried file(s)", and name each file removed while the archive was written, which the backup does
+  not hold. The test of an archive written before manifests says it cannot tell which files were removed.
+- They also name each media directory removed while the archive was written, between the listing of its parent and
+  its own, which the backup does not hold with its files; they name the first ten paths removed and count the rest,
+  "And 2 more removed while the archive was written.", so that a tree removed during the backup does not flood the
+  output.
+- `require_media_manifest`, false by default: true, `phil:backup:restore` and `phil:backup:verify` refuse a media
+  archive written before manifests, by phil/backup 0.1, which cannot show that no file was replaced or removed.
+
+### Changed
+
+- Requires `phil/backup` 0.2.0-alpha, whose media archive carries its manifest and notes the files removed while it is
+  written; earlier versions are no longer accepted.
+
 ## 0.1.4-alpha - 2026-12-08
 
 ### Security
