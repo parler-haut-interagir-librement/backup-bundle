@@ -6,6 +6,17 @@ All notable changes to `phil/backup-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-26
+
+### Security
+
+- Requires `phil/backup` 0.4.0-alpha, its latest security release; earlier versions are no longer accepted.
+- `max_media_entries`, 1,000,000 by default, is the most files and directories a media archive holds: one over it is
+  neither written, verified nor restored. Raise it for more media files than that.
+- **Break.** `require_set_manifest`, true by default: `phil:backup:restore` and `phil:backup:verify` refuse an encrypted
+  backup without the manifest of its set, written before phil/backup 0.3. Set it to false while the rotation still keeps
+  such backups.
+
 ## 0.2.1-alpha - 2026-12-16
 
 ### Security
